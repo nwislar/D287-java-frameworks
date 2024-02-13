@@ -1,5 +1,6 @@
 package com.example.demo.bootstrap;
 
+import com.example.demo.domain.InhousePart;
 import com.example.demo.domain.OutsourcedPart;
 import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
@@ -39,33 +40,68 @@ public class BootStrapData implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-       /*
-        OutsourcedPart o= new OutsourcedPart();
-        o.setCompanyName("Western Governors University");
-        o.setName("out test");
-        o.setInv(5);
-        o.setPrice(20.0);
-        o.setId(100L);
-        outsourcedPartRepository.save(o);
-        OutsourcedPart thePart=null;
-        List<OutsourcedPart> outsourcedParts=(List<OutsourcedPart>) outsourcedPartRepository.findAll();
-        for(OutsourcedPart part:outsourcedParts){
-            if(part.getName().equals("out test"))thePart=part;
+
+        if (partRepository.count() == 0) {
+            OutsourcedPart roadTires = new OutsourcedPart();
+            roadTires.setCompanyName("Bike Tires INC.");
+            roadTires.setName("Road Tires");
+            roadTires.setInv(10);
+            roadTires.setPrice(20.0);
+            roadTires.setId(100L);
+            outsourcedPartRepository.save(roadTires);
+
+            OutsourcedPart offRoadTires = new OutsourcedPart();
+            offRoadTires.setCompanyName("Bike Tires INC.");
+            offRoadTires.setName("Off Road Tires");
+            offRoadTires.setInv(15);
+            offRoadTires.setPrice(25.0);
+            offRoadTires.setId(101L);
+            outsourcedPartRepository.save(offRoadTires);
+
+            OutsourcedPart spokes = new OutsourcedPart();
+            spokes.setCompanyName("Bike Parts Limited");
+            spokes.setName("Bike Spokes");
+            spokes.setInv(5);
+            spokes.setPrice(30.0);
+            spokes.setId(102L);
+            outsourcedPartRepository.save(spokes);
+
+            OutsourcedPart chain = new OutsourcedPart();
+            chain.setCompanyName("Bike Parts Limited");
+            chain.setName("Bike Chain");
+            chain.setInv(30);
+            chain.setPrice(25.0);
+            chain.setId(103L);
+            outsourcedPartRepository.save(chain);
+
+            OutsourcedPart handleBars = new OutsourcedPart();
+            handleBars.setCompanyName("Bike Parts Limited");
+            handleBars.setName("Bike Handlebars");
+            handleBars.setInv(10);
+            handleBars.setPrice(30.0);
+            handleBars.setId(104L);
+            outsourcedPartRepository.save(handleBars);
         }
 
-        System.out.println(thePart.getCompanyName());
-        */
         List<OutsourcedPart> outsourcedParts=(List<OutsourcedPart>) outsourcedPartRepository.findAll();
         for(OutsourcedPart part:outsourcedParts){
             System.out.println(part.getName()+" "+part.getCompanyName());
         }
 
-        /*
-        Product bicycle= new Product("bicycle",100.0,15);
-        Product unicycle= new Product("unicycle",100.0,15);
-        productRepository.save(bicycle);
-        productRepository.save(unicycle);
-        */
+
+        if (productRepository.count() == 0) {
+            Product bicycle = new Product("bicycle", 100.0, 15);
+            Product unicycle = new Product("unicycle", 100.0, 15);
+            Product tricycle = new Product("tricycle", 125.0, 15);
+            Product mountainBike = new Product("mountain bike", 100.0, 15);
+            Product roadBike = new Product("road bike", 95.0, 15);
+
+            productRepository.save(bicycle);
+            productRepository.save(unicycle);
+            productRepository.save(tricycle);
+            productRepository.save(mountainBike);
+            productRepository.save(roadBike);
+        }
 
         System.out.println("Started in Bootstrap");
         System.out.println("Number of Products"+productRepository.count());
