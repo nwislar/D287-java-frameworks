@@ -2,10 +2,10 @@
     The changes made to the main page were very simple. The title and main header of the page were changed 
     to reflect the name of the customers company "Noah's Bicycle Shop." The wording of the product and parts
     headers were also changed slightly.
-    <title>Noah's Bicycle Shop</title> (Line 14)
-    <h1 style="height: 50px">Noah's Bicycle Shop</h1> (Line 19)
-    <h2>Part Names</h2> (Line 21)
-    <h2>Product Name</h2> (Line 53)
+    <title>Noah's Bicycle Shop</title> (line 14)
+    <h1 style="height: 50px">Noah's Bicycle Shop</h1> (line 19)
+    <h2>Part Names</h2> (line 21)
+    <h2>Product Name</h2> (line 53)
 
 ## Part D Changes
 
@@ -55,7 +55,7 @@
     were to populate the mainscreen.html page with sample products and parts
     with the page is initially loaded.
 
-    BootStrapData.java changes: (Lines 44-104)
+    BootStrapData.java changes: (lines 44-104)
 
     if (partRepository.count() == 0) {
             OutsourcedPart roadTires = new OutsourcedPart();
@@ -118,3 +118,128 @@
             productRepository.save(mountainBike);
             productRepository.save(roadBike);
         }
+
+## Part F Changes
+
+    In part F, a "Buy Now" button was added to the mainscreen.html file in 
+    order to create a post request to determine whether or not a product was
+    eligible top be purchased based on the quantity of the products inventory.
+    A controller for the button was created (BuyNowController.java) to handle 
+    the post request. If the product was in stock, the user was directed to the 
+    success.html page to show they purchased the part. The quantity of the 
+    product is decreased if the purchase was successful. This change was made by 
+    creating decInv() in Product.java If the product was out of stock, the user 
+    was redirected to the failure.html file to show the purchase was not completed. 
+
+    mainscreen.html changes:
+
+    <form th:action="@{/buyProduct(productID=${tempProduct.id})}" method="POST">
+        <input type="submit" value="Buy Now" class="btn btn-primary btn-sm mb-3">
+    </form>
+
+    Product.java changes: (line 82)
+
+    public void decInv() {this.inv = inv - 1; }
+
+    BuyNowController.java changes: (full file added):
+
+    package com.example.demo.controllers;
+
+    import com.example.demo.domain.Product;
+    import com.example.demo.repositories.ProductRepository;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.stereotype.Controller;
+    import org.springframework.web.bind.annotation.PostMapping;
+    import org.springframework.web.bind.annotation.RequestParam;
+
+    import java.util.Optional;
+    
+    @Controller
+    public class BuyNowController {
+
+        @Autowired
+        private ProductRepository productRepository;
+    
+        @PostMapping("/buyProduct")
+        public String buyProduct(@RequestParam("productID") long theID, Product product) {
+            Optional<Product> productInv = productRepository.findById(theID);
+            if (productInv.isPresent()) {
+                Product productCount = productInv.get();
+                if (productCount.getInv() > 0) {
+                    productCount.decInv();
+                    productRepository.save(productCount);
+                    return "redirect:/success";
+                }
+            }
+            return "redirect:/failure";
+        }
+    }
+
+    success.html changes (full file added):
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Success</title>
+    </head>
+    <body>
+    <h1>Success! You have purchased a product!</h1>
+    <a href="http://localhost:8080/">Link
+        to Main Screen</a>
+    </body>
+    </html>
+
+    SuccessController.java changes (full file added):
+
+    package com.example.demo.controllers;
+
+    import org.springframework.stereotype.Controller;
+    import org.springframework.ui.Model;
+    import org.springframework.web.bind.annotation.GetMapping;
+    
+    @Controller
+    public class SuccessController {
+    
+        @GetMapping("/success")
+            public String getProductSuccess(Model model) {
+            return "success";
+        }
+    }
+
+    failure.html changes (full file added):
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Failure</title>
+    </head>
+    <body>
+    <h1>You were unable to purchase product!</h1>
+    <a href="http://localhost:8080/">Link
+        to Main Screen</a>
+    </body>
+    </html>
+
+    FailureController.java changes (full file added):
+
+    package com.example.demo.controllers;
+
+    import org.springframework.stereotype.Controller;
+    import org.springframework.ui.Model;
+    import org.springframework.web.bind.annotation.GetMapping;
+    
+    @Controller
+    public class FailureController {
+    
+        @GetMapping("/failure")
+        public String purchaseFailure(Model model) {
+            return "failure";
+        }
+    }
+
+
+
+
+    

@@ -79,6 +79,8 @@ public class Product implements Serializable {
         this.inv = inv;
     }
 
+    public void decInv() {this.inv = inv - 1; }
+
     public Set<Part> getParts() {
         return parts;
     }
