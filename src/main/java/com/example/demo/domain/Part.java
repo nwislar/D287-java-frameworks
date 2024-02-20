@@ -106,12 +106,6 @@ public abstract class Part implements Serializable {
         this.maxInv = maxInv;
     }
 
-    public boolean isInvValid() {
-        if (maxInv > 50 && minInv < 0) {
-
-        }
-    }
-
     public Set<Product> getProducts() {
         return products;
     }
