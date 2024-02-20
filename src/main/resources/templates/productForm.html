@@ -23,7 +23,7 @@
 
     <p>
     <div th:if="${#fields.hasAnyErrors()}">
-    <ul><li th:each="err: ${#fields.allErrors()}" th:text="${err}"></li></ul>
+    <ul><li style="color: red" th:each="err: ${#fields.allErrors()}" th:text="${err}"></li></ul>
     </div>
     </p>
     <p><input type="submit" value="Submit" /></p>

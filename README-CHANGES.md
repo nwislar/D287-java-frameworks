@@ -7,7 +7,7 @@
     <h2>Part Names</h2> (line 21)
     <h2>Product Name</h2> (line 53)
 
-## Part D Changes
+## Part D Changes:
 
     In part D, an about.html and AboutController.java files were created. The mainscreen.html file
     was also altered to add a link to access the about.html page.
@@ -49,7 +49,7 @@
 
     <a type="button" th:href="@{/about}">About Page</a> (Line 21)
 
-## Part E Changes
+## Part E Changes:
 
     Changes were made to the BootStrapData.java file. the changes made to the file 
     were to populate the mainscreen.html page with sample products and parts
@@ -119,7 +119,7 @@
             productRepository.save(roadBike);
         }
 
-## Part F Changes
+## Part F Changes:
 
     In part F, a "Buy Now" button was added to the mainscreen.html file in 
     order to create a post request to determine whether or not a product was
@@ -240,6 +240,39 @@
     }
 
 
+## Part H Changes:
 
+    Validations were added to check to see if the maximum and minimum requirements
+    are met. Validations to make sure a parts inventory would not go below the
+    minimum inventory if added to a product in the product form as well.
+
+    AddInhousePartController.java Changes: (lines 42-46)
+
+     if (part.getInv() < part.getMinInv()) {
+            bindingResult.rejectValue("inv", "error.inv", "Inventory cannot be below the minimum");
+        } else if (part.getInv() > part.getMaxInv()) {
+            bindingResult.rejectValue("inv", "error.inv", "Inventory cannot be above the maximum");
+        }
+    
+    AddOutsourcedPartController.java Changes: (lines 43-47)
+
+     if (part.getInv() < part.getMinInv()) {
+            bindingResult.rejectValue("inv", "error.inv", "Inventory cannot be below the minimum");
+        } else if (part.getInv() > part.getMaxInv()) {
+            bindingResult.rejectValue("inv", "error.inv", "Inventory cannot be above the maximum");
+        }
+
+     EnufPartsValidator.java Changes: (line 36)
+
+    if (p.getInv()<(product.getInv()-myProduct.getInv()) || p.getInv() -1 < p.getMinInv())return false;
+
+    ValidEnufParts.java Changes: (line 20)
+
+    String message() default  "There aren't enough parts in inventory to add this part to the product.";
+
+    productForm.html Changes: (line 26)
+
+    <ul><li style="color: red" th:each="err: ${#fields.allErrors()}" th:text="${err}"></li></ul>
+    
 
     
