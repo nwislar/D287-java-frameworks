@@ -239,7 +239,66 @@
         }
     }
 
+## Part G Changes
 
+    The maxInv and minInv fields were added to the parts.java 
+    file as well as to the inhouse and outsourced parts forms. 
+    application.properties was renamed and checks to make sure 
+    maxInv and minInv were withing the correct bounds.
+
+    application.properties changes: (line 6)
+
+    spring.datasource.url=jdbc:h2:file:~/D287-application
+
+    Part.java changes: (lines 33-36, 52-59, 93-105)
+
+     @Min(value = 0, message = "Inventory value must be positive")
+    int minInv;
+    @Max(value = 50, message = "Inventory quantity must not exceed 50 items")
+    int maxInv;
+
+     public Part(long id, String name, double price, int inv, int minInv, int maxInv) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.inv = inv;
+        this.minInv = minInv;
+        this.maxInv = maxInv;
+    }
+
+     public int getMinInv() {
+        return minInv;
+    }
+
+    public void setMinInv(int minInv) {
+        this.minInv = minInv;
+    }
+
+    public int getMaxInv() {
+        return maxInv;
+    }
+
+    public void setMaxInv(int maxInv) {
+        this.maxInv = maxInv;
+    }
+
+    OutsourcedPartForm.html changes: (lines 25-29)
+
+     <p><input type="text" th:field="*{minInv}" placeholder="Minimum Inventory" class="form-control mb-4 col-4"/></p>
+    <p style="color: red" th:if="${#fields.hasErrors('minInv')}" th:errors="*{minInv}"></p>
+
+    <p><input type="text" th:field="*{maxInv}" placeholder="Maximum Inventory" class="form-control mb-4 col-4"/></p>
+    <p style="color: red" th:if="${#fields.hasErrors('maxInv')}" th:errors="*{maxInv}"></p>
+
+    InhousePartForm.html changes: (lines 26-30)
+
+     <p><input type="text" th:field="*{minInv}" placeholder="Minimum Inventory" class="form-control mb-4 col-4"/></p>
+    <p style="color: red" th:if="${#fields.hasErrors('minInv')}" th:errors="*{minInv}"></p>
+
+    <p><input type="text" th:field="*{maxInv}" placeholder="Maximum Inventory" class="form-control mb-4 col-4"/></p>
+    <p style="color: red" th:if="${#fields.hasErrors('maxInv')}" th:errors="*{maxInv}"></p>
+
+    
 
 
     
