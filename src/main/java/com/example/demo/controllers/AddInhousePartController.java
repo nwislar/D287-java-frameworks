@@ -37,9 +37,14 @@ public class AddInhousePartController{
     }
 
     @PostMapping("/showFormAddInPart")
-    public String submitForm(@Valid @ModelAttribute("inhousepart") InhousePart part, BindingResult theBindingResult, Model theModel){
+    public String submitForm(@Valid @ModelAttribute("inhousepart") InhousePart part, BindingResult bindingResult, Model theModel){
         theModel.addAttribute("inhousepart",part);
-        if(theBindingResult.hasErrors()){
+        if (part.getInv() < part.getMinInv()) {
+            bindingResult.rejectValue("inv", "error.inv", "Inventory cannot be below the minimum");
+        } else if (part.getInv() > part.getMaxInv()) {
+            bindingResult.rejectValue("inv", "error.inv", "Inventory cannot be above the maximum");
+        }
+        if(bindingResult.hasErrors()){
             return "InhousePartForm";
         }
         else{
