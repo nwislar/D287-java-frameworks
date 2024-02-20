@@ -48,6 +48,8 @@ public class BootStrapData implements CommandLineRunner {
             roadTires.setInv(10);
             roadTires.setPrice(20.0);
             roadTires.setId(100L);
+            roadTires.setMinInv(0);
+            roadTires.setMaxInv(50);
             outsourcedPartRepository.save(roadTires);
 
             OutsourcedPart offRoadTires = new OutsourcedPart();
@@ -56,6 +58,8 @@ public class BootStrapData implements CommandLineRunner {
             offRoadTires.setInv(15);
             offRoadTires.setPrice(25.0);
             offRoadTires.setId(101L);
+            offRoadTires.setMinInv(0);
+            offRoadTires.setMaxInv(50);
             outsourcedPartRepository.save(offRoadTires);
 
             OutsourcedPart spokes = new OutsourcedPart();
@@ -64,6 +68,8 @@ public class BootStrapData implements CommandLineRunner {
             spokes.setInv(5);
             spokes.setPrice(30.0);
             spokes.setId(102L);
+            spokes.setMinInv(0);
+            spokes.setMaxInv(50);
             outsourcedPartRepository.save(spokes);
 
             OutsourcedPart chain = new OutsourcedPart();
@@ -72,6 +78,8 @@ public class BootStrapData implements CommandLineRunner {
             chain.setInv(30);
             chain.setPrice(25.0);
             chain.setId(103L);
+            chain.setMinInv(0);
+            chain.setMaxInv(50);
             outsourcedPartRepository.save(chain);
 
             OutsourcedPart handleBars = new OutsourcedPart();
@@ -80,6 +88,8 @@ public class BootStrapData implements CommandLineRunner {
             handleBars.setInv(10);
             handleBars.setPrice(30.0);
             handleBars.setId(104L);
+            handleBars.setMinInv(0);
+            handleBars.setMaxInv(50);
             outsourcedPartRepository.save(handleBars);
         }
 
