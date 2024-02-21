@@ -335,6 +335,30 @@
     productForm.html Changes: (line 26)
 
     <ul><li style="color: red" th:each="err: ${#fields.allErrors()}" th:text="${err}"></li></ul>
+
+## Part I changes:
+
+    for part I, two unit test were created to test the min and max inventory form fields for the parts form.
+
+    PartTest.java changes: (lines 104-120)
+
+       @Test
+    void setMinInv() {
+        int minInv = 10;
+        partIn.setInv(minInv);
+        assertEquals(minInv, partIn.getInv());
+        partOut.setInv(minInv);
+        assertEquals(minInv, partOut.getInv());
+    }
+
+    @Test
+    void setMaxInv() {
+        int maxInv = 50;
+        partIn.setInv(maxInv);
+        assertEquals(maxInv, partIn.getInv());
+        partOut.setInv(maxInv);
+        assertEquals(maxInv, partOut.getInv());
+    }
     
 
     
