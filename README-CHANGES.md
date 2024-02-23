@@ -360,5 +360,10 @@
         assertEquals(maxInv, partOut.getInv());
     }
     
+## Part J Changes:
+
+    The DeletePartValidator.java was removed from the project because it was not used.
+
+       deleted:    src/main/java/com/example/demo/validators/DeletePartValidator.java
 
     

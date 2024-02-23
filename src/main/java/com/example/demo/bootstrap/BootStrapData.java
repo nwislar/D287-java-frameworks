@@ -42,51 +42,51 @@ public class BootStrapData implements CommandLineRunner {
 
 
         if (partRepository.count() == 0) {
-            OutsourcedPart roadTires = new OutsourcedPart();
-            roadTires.setCompanyName("Bike Tires INC.");
-            roadTires.setName("Road Tires");
-            roadTires.setInv(10);
-            roadTires.setPrice(20.0);
-            roadTires.setId(100L);
-            roadTires.setMinInv(0);
-            roadTires.setMaxInv(50);
-            outsourcedPartRepository.save(roadTires);
+            OutsourcedPart headLight = new OutsourcedPart();
+            headLight.setCompanyName("4 In 1 Parts");
+            headLight.setName("Headlight");
+            headLight.setInv(10);
+            headLight.setPrice(100.0);
+            headLight.setId(100L);
+            headLight.setMinInv(0);
+            headLight.setMaxInv(50);
+            outsourcedPartRepository.save(headLight);
 
-            OutsourcedPart offRoadTires = new OutsourcedPart();
-            offRoadTires.setCompanyName("Bike Tires INC.");
-            offRoadTires.setName("Off Road Tires");
-            offRoadTires.setInv(15);
-            offRoadTires.setPrice(25.0);
-            offRoadTires.setId(101L);
-            offRoadTires.setMinInv(0);
-            offRoadTires.setMaxInv(50);
-            outsourcedPartRepository.save(offRoadTires);
+            OutsourcedPart carburetor = new OutsourcedPart();
+            carburetor.setCompanyName("4 In 1 Parts");
+            carburetor.setName("Carburetor");
+            carburetor.setInv(15);
+            carburetor.setPrice(200.0);
+            carburetor.setId(101L);
+            carburetor.setMinInv(0);
+            carburetor.setMaxInv(50);
+            outsourcedPartRepository.save(carburetor);
 
-            OutsourcedPart spokes = new OutsourcedPart();
-            spokes.setCompanyName("Bike Parts Limited");
-            spokes.setName("Bike Spokes");
-            spokes.setInv(5);
-            spokes.setPrice(30.0);
-            spokes.setId(102L);
-            spokes.setMinInv(0);
-            spokes.setMaxInv(50);
-            outsourcedPartRepository.save(spokes);
+            OutsourcedPart exhaustPipe = new OutsourcedPart();
+            exhaustPipe.setCompanyName("4 In 1 Parts");
+            exhaustPipe.setName("Exhaust Pipe");
+            exhaustPipe.setInv(5);
+            exhaustPipe.setPrice(100.0);
+            exhaustPipe.setId(102L);
+            exhaustPipe.setMinInv(0);
+            exhaustPipe.setMaxInv(50);
+            outsourcedPartRepository.save(exhaustPipe);
 
-            OutsourcedPart chain = new OutsourcedPart();
-            chain.setCompanyName("Bike Parts Limited");
-            chain.setName("Bike Chain");
-            chain.setInv(30);
-            chain.setPrice(25.0);
-            chain.setId(103L);
-            chain.setMinInv(0);
-            chain.setMaxInv(50);
-            outsourcedPartRepository.save(chain);
+            OutsourcedPart motorcycleTires = new OutsourcedPart();
+            motorcycleTires.setCompanyName("4 In 1 Parts");
+            motorcycleTires.setName("Motorcycle Tires");
+            motorcycleTires.setInv(30);
+            motorcycleTires.setPrice(125.0);
+            motorcycleTires.setId(103L);
+            motorcycleTires.setMinInv(0);
+            motorcycleTires.setMaxInv(50);
+            outsourcedPartRepository.save(motorcycleTires);
 
             OutsourcedPart handleBars = new OutsourcedPart();
-            handleBars.setCompanyName("Bike Parts Limited");
-            handleBars.setName("Bike Handlebars");
+            handleBars.setCompanyName("4 In 1 Parts");
+            handleBars.setName("Motorcycle Handlebars");
             handleBars.setInv(10);
-            handleBars.setPrice(30.0);
+            handleBars.setPrice(75.0);
             handleBars.setId(104L);
             handleBars.setMinInv(0);
             handleBars.setMaxInv(50);
@@ -100,17 +100,17 @@ public class BootStrapData implements CommandLineRunner {
 
 
         if (productRepository.count() == 0) {
-            Product bicycle = new Product("bicycle", 100.0, 15);
-            Product unicycle = new Product("unicycle", 100.0, 15);
-            Product tricycle = new Product("tricycle", 125.0, 15);
-            Product mountainBike = new Product("mountain bike", 100.0, 15);
-            Product roadBike = new Product("road bike", 95.0, 15);
+            Product motoHelmet = new Product("Motorcycle Helmet", 100.0, 15);
+            Product cB750 = new Product("Honda CB 750", 4000.0, 15);
+            Product triumph = new Product("Honda Triumph", 9500.0, 15);
+            Product jacket = new Product("Motorcycle Jacket", 100.0, 15);
+            Product scout = new Product("Indian Scout", 15000.0, 15);
 
-            productRepository.save(bicycle);
-            productRepository.save(unicycle);
-            productRepository.save(tricycle);
-            productRepository.save(mountainBike);
-            productRepository.save(roadBike);
+            productRepository.save(motoHelmet);
+            productRepository.save(cB750);
+            productRepository.save(triumph);
+            productRepository.save(jacket);
+            productRepository.save(scout);
         }
 
         System.out.println("Started in Bootstrap");
