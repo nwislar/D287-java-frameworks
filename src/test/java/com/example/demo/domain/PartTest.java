@@ -104,19 +104,19 @@ class PartTest {
     @Test
     void setMinInv() {
         int minInv = 10;
-        partIn.setInv(minInv);
-        assertEquals(minInv, partIn.getInv());
-        partOut.setInv(minInv);
-        assertEquals(minInv, partOut.getInv());
+        partIn.setMinInv(minInv);
+        assertEquals(minInv, partIn.getMinInv());
+        partOut.setMinInv(minInv);
+        assertEquals(minInv, partOut.getMinInv());
     }
 
     @Test
     void setMaxInv() {
         int maxInv = 50;
-        partIn.setInv(maxInv);
-        assertEquals(maxInv, partIn.getInv());
-        partOut.setInv(maxInv);
-        assertEquals(maxInv, partOut.getInv());
+        partIn.setMaxInv(maxInv);
+        assertEquals(maxInv, partIn.getMaxInv());
+        partOut.setMaxInv(maxInv);
+        assertEquals(maxInv, partOut.getMaxInv());
     }
 
     @Test
